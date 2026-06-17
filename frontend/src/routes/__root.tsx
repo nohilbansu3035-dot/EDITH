@@ -1,4 +1,4 @@
-import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import { Outlet, Link, createRootRoute, HeadContent, Scripts, useNavigate } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
@@ -43,7 +43,7 @@ export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" },
       { title: "EDITH — Enhanced Digital Intelligence & Trading Hub" },
       { name: "description", content: "Dual-engine AI system for managing freelancing and dropshipping businesses." },
       { name: "author", content: "NSB" },
@@ -52,12 +52,17 @@ export const Route = createRootRoute({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "theme-color", content: "#0A0A0F" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "manifest", href: "/manifest.json" },
+      { rel: "apple-touch-icon", href: "/icon.svg" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" },
@@ -219,6 +224,25 @@ function NotificationsDropdown() {
 function AppLayout() {
   const { user, loading, gateStage, isPendingApproval, isBlocked, setToken, setPendingApproval, logout, refreshProfile } = useAuth();
 
+  const isMobileRoute = typeof window !== 'undefined' && window.location.pathname.startsWith('/mobile');
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    if (isMobileRoute) {
+      localStorage.setItem('prefer_desktop', 'false');
+      return;
+    }
+
+    const isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth < 768;
+    const preferDesktop = localStorage.getItem('prefer_desktop') === 'true';
+
+    if (isMobileDevice && !preferDesktop) {
+      navigate({ to: '/mobile' });
+    }
+  }, [isMobileRoute, navigate]);
+
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#07070d] text-indigo-500">
@@ -250,6 +274,15 @@ function AppLayout() {
         onPending={() => setPendingApproval(true)}
         onBack={logout}
       />
+    );
+  }
+
+  if (isMobileRoute) {
+    return (
+      <div className="min-h-screen w-full bg-[#0A0A0F] text-foreground font-sans overflow-x-hidden pb-16">
+        <Outlet />
+        <Toaster />
+      </div>
     );
   }
 
@@ -295,6 +328,16 @@ function AppLayout() {
 }
 
 function RootComponent() {
+  useEffect(() => {
+    if (typeof window !== "undefined" && "serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js")
+          .then((reg) => console.log("Service Worker registered:", reg.scope))
+          .catch((err) => console.error("Service Worker registration failed:", err));
+      });
+    }
+  }, []);
+
   return (
     <AuthProvider>
     <ConfirmProvider>

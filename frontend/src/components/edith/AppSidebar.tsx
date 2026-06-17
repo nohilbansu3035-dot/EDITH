@@ -1,5 +1,5 @@
 import { Link, useRouterState, useNavigate } from "@tanstack/react-router";
-import { LayoutDashboard, Briefcase, Package, Cpu, BarChart3, Settings, Hexagon, Receipt, FolderOpen, ShoppingBag, Link2, User, Sun, Moon, RotateCcw, ChevronDown, Shield, LogOut } from "lucide-react";
+import { LayoutDashboard, Briefcase, Package, Cpu, BarChart3, Settings, Hexagon, Receipt, FolderOpen, ShoppingBag, Link2, User, Sun, Moon, RotateCcw, ChevronDown, Shield, LogOut, Smartphone } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { useEdith, useHydrated } from "@/lib/store";
 import { useConfirm } from "@/components/edith/ConfirmDialog";
@@ -22,6 +22,7 @@ const baseItems = [
   { title: "Marketplace", url: "/marketplace", icon: ShoppingBag },
   { title: "Referrals", url: "/referrals", icon: Link2 },
   { title: "Settings", url: "/settings", icon: Settings },
+  { title: "Mobile Command", url: "/mobile", icon: Smartphone },
 ];
 
 export function AppSidebar() {
@@ -102,7 +103,14 @@ export function AppSidebar() {
                   <SidebarMenuItem key={item.title}>
                     <SidebarMenuButton asChild isActive={active} tooltip={item.title}
                       className="relative h-10 data-[active=true]:bg-primary/10 data-[active=true]:text-foreground hover:bg-sidebar-accent">
-                      <Link to={item.url}>
+                      <Link 
+                        to={item.url}
+                        onClick={() => {
+                          if (item.url === "/mobile") {
+                            localStorage.setItem("prefer_desktop", "false");
+                          }
+                        }}
+                      >
                         {active && <span className="absolute left-0 top-1/2 h-6 w-[3px] -translate-y-1/2 rounded-r bg-gradient-primary" />}
                         <item.icon className={active ? "text-primary" : ""} />
                         <span>{item.title}</span>

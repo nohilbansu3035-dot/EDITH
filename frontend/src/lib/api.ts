@@ -18,7 +18,7 @@ async function request<T = unknown>(
     'x-api-key': API_KEY,
   };
 
-  const token = sessionStorage.getItem('edith_token');
+  const token = localStorage.getItem('edith_token');
   if (token) {
     headers['Authorization'] = `Bearer ${token}`;
   }
@@ -125,7 +125,7 @@ export const api = {
       const headers: Record<string, string> = {
         'x-api-key': API_KEY,
       };
-      const token = sessionStorage.getItem('edith_token');
+      const token = localStorage.getItem('edith_token');
       if (token) {
         headers['Authorization'] = `Bearer ${token}`;
       }

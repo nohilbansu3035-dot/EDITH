@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as ReferralsRouteImport } from './routes/referrals'
+import { Route as MobileRouteImport } from './routes/mobile'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as InvoicesRouteImport } from './routes/invoices'
 import { Route as FreelanceRouteImport } from './routes/freelance'
@@ -30,6 +31,11 @@ const SettingsRoute = SettingsRouteImport.update({
 const ReferralsRoute = ReferralsRouteImport.update({
   id: '/referrals',
   path: '/referrals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MobileRoute = MobileRouteImport.update({
+  id: '/mobile',
+  path: '/mobile',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MarketplaceRoute = MarketplaceRouteImport.update({
@@ -94,6 +100,7 @@ export interface FileRoutesByFullPath {
   '/freelance': typeof FreelanceRoute
   '/invoices': typeof InvoicesRoute
   '/marketplace': typeof MarketplaceRoute
+  '/mobile': typeof MobileRoute
   '/referrals': typeof ReferralsRoute
   '/settings': typeof SettingsRoute
 }
@@ -108,6 +115,7 @@ export interface FileRoutesByTo {
   '/freelance': typeof FreelanceRoute
   '/invoices': typeof InvoicesRoute
   '/marketplace': typeof MarketplaceRoute
+  '/mobile': typeof MobileRoute
   '/referrals': typeof ReferralsRoute
   '/settings': typeof SettingsRoute
 }
@@ -123,6 +131,7 @@ export interface FileRoutesById {
   '/freelance': typeof FreelanceRoute
   '/invoices': typeof InvoicesRoute
   '/marketplace': typeof MarketplaceRoute
+  '/mobile': typeof MobileRoute
   '/referrals': typeof ReferralsRoute
   '/settings': typeof SettingsRoute
 }
@@ -139,6 +148,7 @@ export interface FileRouteTypes {
     | '/freelance'
     | '/invoices'
     | '/marketplace'
+    | '/mobile'
     | '/referrals'
     | '/settings'
   fileRoutesByTo: FileRoutesByTo
@@ -153,6 +163,7 @@ export interface FileRouteTypes {
     | '/freelance'
     | '/invoices'
     | '/marketplace'
+    | '/mobile'
     | '/referrals'
     | '/settings'
   id:
@@ -167,6 +178,7 @@ export interface FileRouteTypes {
     | '/freelance'
     | '/invoices'
     | '/marketplace'
+    | '/mobile'
     | '/referrals'
     | '/settings'
   fileRoutesById: FileRoutesById
@@ -182,6 +194,7 @@ export interface RootRouteChildren {
   FreelanceRoute: typeof FreelanceRoute
   InvoicesRoute: typeof InvoicesRoute
   MarketplaceRoute: typeof MarketplaceRoute
+  MobileRoute: typeof MobileRoute
   ReferralsRoute: typeof ReferralsRoute
   SettingsRoute: typeof SettingsRoute
 }
@@ -200,6 +213,13 @@ declare module '@tanstack/react-router' {
       path: '/referrals'
       fullPath: '/referrals'
       preLoaderRoute: typeof ReferralsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mobile': {
+      id: '/mobile'
+      path: '/mobile'
+      fullPath: '/mobile'
+      preLoaderRoute: typeof MobileRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/marketplace': {
@@ -286,6 +306,7 @@ const rootRouteChildren: RootRouteChildren = {
   FreelanceRoute: FreelanceRoute,
   InvoicesRoute: InvoicesRoute,
   MarketplaceRoute: MarketplaceRoute,
+  MobileRoute: MobileRoute,
   ReferralsRoute: ReferralsRoute,
   SettingsRoute: SettingsRoute,
 }

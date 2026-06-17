@@ -62,9 +62,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const setToken = (newToken: string | null) => {
     if (newToken) {
-      sessionStorage.setItem("edith_token", newToken);
+      localStorage.setItem("edith_token", newToken);
     } else {
-      sessionStorage.removeItem("edith_token");
+      localStorage.removeItem("edith_token");
     }
     setTokenState(newToken);
     evaluateToken(newToken);
@@ -110,7 +110,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const refreshProfile = async () => {
-    const currentToken = sessionStorage.getItem("edith_token");
+    const currentToken = localStorage.getItem("edith_token");
     if (!currentToken) {
       setLoading(false);
       return;
@@ -151,7 +151,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
-    const savedToken = sessionStorage.getItem("edith_token");
+    const savedToken = localStorage.getItem("edith_token");
     setTokenState(savedToken);
     evaluateToken(savedToken);
     
